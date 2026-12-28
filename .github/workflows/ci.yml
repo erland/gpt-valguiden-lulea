@@ -1,50 +1,28 @@
 name: CI
-
 on:
   pull_request:
   push:
-    branches:
-      - main
-      - master
-      - develop
-      - 'feature/**'
-      - 'fix/**'
-
+    branches: [main, 'feature/**', 'fix/**']
+  workflow_dispatch:
 permissions:
   contents: read
-
-concurrency:
-  group: valguiden-ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  build-and-validate:
-    name: Build and validate distributions
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install pyyaml
-
-      - name: Build Chat and Custom GPT distributions
-        run: python scripts/build_all.py
-
-      - name: Run distribution validation
-        run: python scripts/validate.py
-
-      - name: Verify working tree is clean after generated build
-        shell: bash
-        run: |
-          git status --short
-          test -z "$(git status --short)"
+      - run: pip install pyyaml jsonschema
+      - run: python scripts/lint_gpt_project.py --project-root .
+      - run: python scripts/build_distributions.py --project-root . --version 0.0.0-ci
+      - run: python scripts/validate_distributions.py --project-root .
+      - run: python scripts/validate_generated_delivery.py --project-root . --require-current-targets --project-zip dist/valguiden-project-0.0.0-ci.zip --dist-dir dist
+      - run: python scripts/validate_domain.py --version 0.0.0-ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valguiden-ci
+          path: dist/

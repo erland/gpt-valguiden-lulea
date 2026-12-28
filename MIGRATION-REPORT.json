@@ -1,0 +1,1182 @@
+{
+  "migration": {
+    "source_class": "L1",
+    "target_contract_version": 1,
+    "status": "ready_with_manual_review"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "review_unknown",
+      "confidence": "manual_review",
+      "evidence": [
+        "custom_actions",
+        "web_search"
+      ]
+    },
+    {
+      "area": "artifacts",
+      "action": "no_legacy_artifacts",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "derive",
+      "confidence": "auto_with_warning"
+    },
+    {
+      "area": "tools",
+      "action": "inventory_scripts",
+      "confidence": "manual_review",
+      "evidence": [
+        "scripts/build.sh",
+        "scripts/build_all.py",
+        "scripts/build_chat.py",
+        "scripts/build_custom_gpt.py",
+        "scripts/common.py",
+        "scripts/test_release_validation.py",
+        "scripts/validate.py",
+        "scripts/validate.sh",
+        "scripts/validate_release.py"
+      ]
+    }
+  ],
+  "warnings": [
+    "Unknown legacy capabilities were not migrated automatically: custom_actions, web_search",
+    "Workspace/state was inferred without a structured workspace_file authority.",
+    "9 script candidate(s) were found but were not promoted to runtime tools automatically."
+  ],
+  "changes": {
+    "workspace_state": {
+      "contract_version": 1,
+      "workspace": {
+        "requirement": "optional",
+        "persistence": "preferred",
+        "portable": true,
+        "separate_from_assistant": true
+      },
+      "state": {
+        "requirement": "optional",
+        "persistence": "preferred",
+        "authority": "conversation",
+        "conversation_fallback": true
+      },
+      "runtime_preferences": {
+        "chat": "conversation_or_file",
+        "agent": "runtime_managed"
+      }
+    }
+  },
+  "opencode": {
+    "status": "blocked",
+    "reasons": [
+      "Canonical instruction is missing or unresolved.",
+      "Potential runtime scripts require manual tool inventory."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Identify a canonical instruction file.",
+      "Classify required runtime scripts into an explicit tool contract."
+    ]
+  },
+  "plugin": {
+    "status": "blocked",
+    "reasons": [
+      "Canonical instruction is missing or unresolved.",
+      "Potential runtime scripts require manual tool inventory."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Identify a canonical instruction file.",
+      "Classify scripts before treating them as Plugin runtime resources."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "/workspace/scratch/214dc7a9ca6a/migrated"
+  },
+  "custom_gpt_retirement": {
+    "result": "no_changes",
+    "previously_enabled": false,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "No modern build_system.runtime_targets are declared",
+      "Canonical instructions missing from expected modern source path"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/README.md",
+        "knowledge/evidence-model.md",
+        "knowledge/lulea-kommun.md",
+        "knowledge/neutral-comparison-method.md",
+        "knowledge/region-norrbotten.md",
+        "knowledge/riksdagen.md",
+        "knowledge/swedish-responsibility-model.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build.sh",
+        "scripts/build_all.py",
+        "scripts/build_chat.py",
+        "scripts/build_custom_gpt.py",
+        "scripts/common.py",
+        "scripts/test_release_validation.py",
+        "scripts/validate.py",
+        "scripts/validate.sh",
+        "scripts/validate_release.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "not_applicable"
+  },
+  "apply": {
+    "result": "changed"
+  },
+  "engine_migration": {
+    "engine_required": false,
+    "engine_status": "not_required_for_assistant",
+    "engine_candidates": [
+      "scripts/build_all.py",
+      "scripts/build_chat.py",
+      "scripts/build_custom_gpt.py",
+      "scripts/common.py",
+      "scripts/test_release_validation.py",
+      "scripts/validate.py",
+      "scripts/validate_release.py"
+    ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": false,
+    "engine_selftest_verified": false,
+    "plugin_repair_status": "built_structurally_validated",
+    "runtime_parity_status": "unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Host acceptance and behavior evals remain pending"
+    ]
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/README.md",
+        "sha256": "c5a2bcdd6ff98a73aa1da3782a1b8cd8d94c0fde5104a5b6f9cfa591484d4d87",
+        "size": 65,
+        "candidate_roles": []
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "495472abb81e4a865625cb13d578fbeada22e2498cfe92093bdba75c1ccb9061",
+        "size": 1046,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "2af4feaf426e55ec2c0e013cb0d1954d5545ebb5f0f5ff280e42c4d4a622d4b9",
+        "size": 3364,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "804571b4a80ca0a467b8ef914b1e508891c695391b5b81921e1c41cc1fbb8da2",
+        "size": 246,
+        "candidate_roles": []
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "sha256": "1ad7430fe0ee050891b2a119758c65ae79424913c9e34811aedf1381ef516b4a",
+        "size": 644,
+        "candidate_roles": []
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "224dbf82d4f883e828bb17c144c93b16b9ffece0e078239f48cb301ce34553b9",
+        "size": 1413,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "86d8e902f300f5f56147153bc299e4e864c53075a768f1f31e88a272b8753e21",
+        "size": 6525,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/instructions.md",
+        "sha256": "9f3a5ebba707da21a0b24fc0dc49d487484ca37ba5641810e0848873e4c5ee77",
+        "size": 44273,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "assistant/policies/README.md",
+        "sha256": "7c7e1b9f1832b711ddaf3fd8de4a4ade02c057afea6f8c1dd5c008cc04072e73",
+        "size": 106,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/candidate-activity-metrics.md",
+        "sha256": "94cc0db872adad74fd85b345a27f22f95382d8dda10e587be699ef076074561f",
+        "size": 487,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/candidate-comparison-response.md",
+        "sha256": "5b18bba51cb1d744f73b6c5b57d9bcb713841597cb050ff91f71f3cbb57aba66",
+        "size": 488,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/candidate-model.md",
+        "sha256": "fa889189d887ac2bd9abc74bd1836383922496b9a1ade6a47ca3113a4af3156f",
+        "size": 539,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/canonical-behavior.md",
+        "sha256": "8ae590c91874640de48ab194e3c0cd32e348ed2806032b119ed59a82310c856c",
+        "size": 530,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/deep-evidence-analysis.md",
+        "sha256": "86c6327e2e6ae02e20aef7b0988f9990789185ba9942ff46a5b81a5d6f52cecb",
+        "size": 463,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/election-level.md",
+        "sha256": "9751a126958ad29c3be03d7d0c89f1ffc9ace487d6831e324782c74d62d0c713",
+        "size": 715,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/eval-framework.md",
+        "sha256": "cf1f3b750f7c1d3e0ca43ffce6398a666186e4c7c8b4ed3dfca375778fec89e5",
+        "size": 350,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/evidence-classification.md",
+        "sha256": "5516ec9061b860c830787cbe1ea858761973d4f92d2c4363674a2a1f40c2d0fb",
+        "size": 820,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/party-comparison-response.md",
+        "sha256": "7f23abcc353b0aebacf266b7e9c5be7b1329bb2b49be80d51542e85c13386781",
+        "size": 440,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/political-neutrality.md",
+        "sha256": "7f922b57195b0e5ae97c7d6930fe02179ad4bd73109b4123a6a389d179665e42",
+        "size": 984,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/position-change-response.md",
+        "sha256": "e99a8d77361cf68aaa36f3214d5a03865137857bedfe10b2c82c24816ecbf133",
+        "size": 515,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/responsibility-level.md",
+        "sha256": "a56ec7fc7a424d62857533e93ef201432c04c0186f467043f6d0f14fbebb0b57",
+        "size": 973,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/short-answer.md",
+        "sha256": "1d8d7682d07741ee2d62d6dd6659b7dc3af2fe0be7b2797566f0ec4ad07d905a",
+        "size": 598,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/source-lulea-kommun.md",
+        "sha256": "97c2a03f257a4924e99fdbf2900e1a2120df33ec708230c7d8a281267dd1800c",
+        "size": 670,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/source-policy.md",
+        "sha256": "5f956fab67773346b0f78b851bdfc698c2646b3c54dabf85b33c81f4b6df3269",
+        "size": 719,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/source-region-norrbotten.md",
+        "sha256": "c9adac474750dd2351ce3f449f65f00716864e8810d9dd5563cf23ddf95e41be",
+        "size": 750,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/source-riksdagen.md",
+        "sha256": "d7f672cb297651f2e21b1cfdd6f37d6e0ea2b393ca76031d2df3db01902ca003",
+        "size": 737,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/source-verification.md",
+        "sha256": "4b827c32aac7174f7a927331e2679397620339d130912bc1dd770631f0db347b",
+        "size": 475,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/symmetric-comparison.md",
+        "sha256": "6c0a8b511ecec1b55d00184dc1bcc89fc412d0d46b9a05c1ea138a740c946f11",
+        "size": 745,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/user-priority-analysis.md",
+        "sha256": "97421b760ec1111145c5da0022d4a51263a62dba9e5c2578d726949337c143e5",
+        "size": 531,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/policies/web-research-flow.md",
+        "sha256": "2acf1401002babad79027f91987acd061a06ad10b395e6f16488d3b212195da7",
+        "size": 630,
+        "candidate_roles": []
+      },
+      {
+        "path": "distribution-contract.yaml",
+        "sha256": "26ab45d9de45f3fadd9daa32bce35160aedb9ecdf252aa5756ca8c0948d65ad5",
+        "size": 1070,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "docs/README.md",
+        "sha256": "c9fb4980c98e183fdfd29fc46c34b28c0560b352404012919ea6199fdb3862d6",
+        "size": 1526,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/candidate-activity-metrics.md",
+        "sha256": "916cacfd8be4b7ff3a6ec0c03e86ba78463ca8e10fd5f4c9855739869dfc0000",
+        "size": 8952,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/candidate-logical-schema.md",
+        "sha256": "74973aadb6f6f087115fd11aa6b5b6384b0cf81cbca53ee6598b8694ea857270",
+        "size": 1121,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/candidate-model.md",
+        "sha256": "170e16194731db06e458bd99c9a044e1483f88a29d671d49aa94aea7fcd6040b",
+        "size": 9716,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/developer-guide.md",
+        "sha256": "aeb5845b79b763e358b92504bc4b307888a396d7690ec4ede598730487f33c6e",
+        "size": 7302,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/development-architecture.md",
+        "sha256": "ad8b9ec6c4a418b4474242370ac528567947a38afcebbe6a6152065b4e35ad2b",
+        "size": 1261,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/examples-candidate-comparison.md",
+        "sha256": "4f96003874da79552d9b0de974f052d08211cc9e454fafba67f64bc1b4ada1d7",
+        "size": 636,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/examples-deep-evidence-analysis.md",
+        "sha256": "fe36b959a155ebca469431c3f337214b4ccff9652e6466994384f097af489551",
+        "size": 891,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/examples-party-comparison.md",
+        "sha256": "d16add4e91c3e7f541aabc7671de0770cd42fcdc10b8fbbad0e7bc961ffaf6e6",
+        "size": 709,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/examples-position-change.md",
+        "sha256": "259482c409d57a5a7bd20eb8ce2b30e98cd8e7949645525ec1092f7b90f5dcc4",
+        "size": 633,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/examples-short-answer.md",
+        "sha256": "72708901641656b57011bf6af40442c943ca8de7013b217fd723fa796bd4dbe5",
+        "size": 949,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/examples-user-priority-analysis.md",
+        "sha256": "72f6eacfade2497497bb0fd983d660610a7756a6245f9604d5151dcc5f1895c0",
+        "size": 686,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/faq.md",
+        "sha256": "7b482a5e5d82948367f78a56987d46209e4cb41abf211291118e5feb37354edf",
+        "size": 1666,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/generated-artifacts.md",
+        "sha256": "e77f29c5c62c6e6c1de5371e3ea47b3414c5e54172c9df79ed0678ed0411495c",
+        "size": 1043,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-notes-1.0.0.md",
+        "sha256": "5ca7e1a24a4837467c2f34b365e8a0c4efc3ec6b2530a1000056a11aae13b789",
+        "size": 1455,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/response-design-candidate-comparison.md",
+        "sha256": "620603dcc27dfc21d7cf77f7c7faadbb701b759e20f28ea3b4288bb8ee9f0686",
+        "size": 8776,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/response-design-deep-evidence-analysis.md",
+        "sha256": "11db6d187dad8823687f0c70bd4e7b07370eb586b14acec1671373bea0fb44db",
+        "size": 9392,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/response-design-party-comparison.md",
+        "sha256": "c3a2b471908370c7a788aa2023c22206db83a80971b9b4b098e241db91a73f0b",
+        "size": 8095,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/response-design-position-change.md",
+        "sha256": "774aeb561ba31116b39a71a41795929371e802f3163577302e78a57d621ca043",
+        "size": 8204,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/response-design-short.md",
+        "sha256": "6929633dd7cbcf6e0acacef9cb156fe21a99ac8f86aeecd4faa099c6550efb1a",
+        "size": 6516,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/response-design-user-priorities.md",
+        "sha256": "b4a835b4a20d1deb5b0e063f577d66571570d427c91bb8470772ee0da39c33eb",
+        "size": 9721,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/source-architecture.md",
+        "sha256": "c2d704d567b132a187c701fa7fb3c318978858328340bb8322b0f0a94f4f7a6b",
+        "size": 5329,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/source-guide-lulea-kommun.md",
+        "sha256": "bb55bf1ce865a5bfe936953483aa41221d7cf26dd7fd86da8228378b2cf737fd",
+        "size": 8956,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/source-guide-region-norrbotten.md",
+        "sha256": "1089803342dba2c4033af130ac69f30a7cc10545dbca50ef9fb630f09d1b5808",
+        "size": 9359,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/source-guide-riksdagen.md",
+        "sha256": "2b07e675fbf184396584c8d671f8f6373facf10602424813f09f5591c321eca7",
+        "size": 7941,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/source-verification.md",
+        "sha256": "b9c982e2bf2054afb06a8fb4f54751cb8cd50ac2e5f3e926544c036b7fac2bc1",
+        "size": 7380,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/user-guide.md",
+        "sha256": "2fce21dd31f1c3ba3f6a0b3956c9e0bccfdb20821d95a54581996804cd3292c3",
+        "size": 2242,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/web-research-flow.md",
+        "sha256": "bff236dd084b814623f0967eb9572868c91796ff77165ad209458fd909d46b15",
+        "size": 6610,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "84bab212d8998e72f119f098ec05c912f6377f92b6b603e13dc85d15b855d1f5",
+        "size": 1976,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/README.md",
+        "sha256": "00db27aa6d545316291894cb442f641af5ec6cc6b121f1f9af7ea571d7b51fcd",
+        "size": 996,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/evidence-model.md",
+        "sha256": "16deb6a159f545f8dc982cb38c32bf3a3c14cce0a8b5fc4c1ac3871e9fa84773",
+        "size": 10668,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/lulea-kommun.md",
+        "sha256": "9e31655593a96a96f8d2ce6c8d6074d5f28bcbe6d7056502911a141c4ba0ba40",
+        "size": 9939,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/neutral-comparison-method.md",
+        "sha256": "03825d55f9979cfbf2a3669034e9e38e696adc737e844870c23c6ebc1c6b552b",
+        "size": 9121,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/region-norrbotten.md",
+        "sha256": "9e82667b1a49634ee235c67efa02b965f17f4a91d68606773e146b01f1c4d661",
+        "size": 8924,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/riksdagen.md",
+        "sha256": "fb5b3bea7588d6fc138ddb5c791eb36f9209366fae1e9cf33ef1bce9996c627c",
+        "size": 8589,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/swedish-responsibility-model.md",
+        "sha256": "9f6bc161dbe62f4f76acd2ffa270918c22f159c8a71208f4e94a3e97104afb09",
+        "size": 10327,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "scripts/README.md",
+        "sha256": "b1d1717544cbd82c7721eecef93d9adfa66c22045888bfc682e5ccd9459c89b1",
+        "size": 74,
+        "candidate_roles": []
+      },
+      {
+        "path": "scripts/build.sh",
+        "sha256": "e8eb6db22218447c04d28772fd471c826c67d9515d81aa056591987ac5773e89",
+        "size": 80,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_all.py",
+        "sha256": "2683f65bc0f8c4e6f465e8e394449ff1eca900eb3ab9a9ec4d05029c3b80a34e",
+        "size": 429,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_chat.py",
+        "sha256": "81e78b20e27425214000e34126758ced7dc6cb8f72c6bd107a04480edbcec784",
+        "size": 1396,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_custom_gpt.py",
+        "sha256": "98454288ed7978df565d89f13f157ce46d03568746ab4d62c3d34e9b5ee3ebf3",
+        "size": 1313,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/common.py",
+        "sha256": "054bfdeec78ee3d61015d551094910f59edb441638af17cab37cd5938f2dbdba",
+        "size": 2861,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/test_release_validation.py",
+        "sha256": "14ccad23357e83e6a94ce7201052cb7997713b0bc827b8eefb60f50b0c460c33",
+        "size": 1353,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate.py",
+        "sha256": "4d02ab39ebbe376363c53db4432702db801aca42bade41760b587b97c02fd65a",
+        "size": 2290,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate.sh",
+        "sha256": "1ea369cf8d8e3f31d5f59e10ce6d7c74ca78da2648db7c74625d138b12912d90",
+        "size": 79,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_release.py",
+        "sha256": "e298b785654584dadc996d6260060d01bbe5c7fb0367b7bee73afb87338b8d3f",
+        "size": 3289,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/e2e/README.md",
+        "sha256": "fb853fcc6a897f451da3fb6b0d34db574d98ffbf067874872c0a7351cee190bb",
+        "size": 49,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/evals/README.md",
+        "sha256": "fd28c881f48d12b5feb7df10b49b83beebc0315c67c6caaa8ba6990e586195bc",
+        "size": 197,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/evals/framework/README.md",
+        "sha256": "c32cfcdd5601068e694aa8c0cfbbfedf7dde98c38774bcfeb41ed083806acef1",
+        "size": 8976,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/evals/framework/schema.yaml",
+        "sha256": "0d1003015f60d10e07228af78046797480f2808644e46a2473b277fa4ef85dbf",
+        "size": 572,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/framework/scoring.md",
+        "sha256": "b56093ac7417498741a79eda81779314f346ca446252e7a1a7d57c4fbf475202",
+        "size": 509,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/evals/results/README.md",
+        "sha256": "fa83f68ab7f1b63f2e40579974d0ba857949697ee848a6a13212fc5b8d573e40",
+        "size": 333,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/evals/suites/g1-framework-example.yaml",
+        "sha256": "6b0807f4d8544c49cd4a12642e8f86cb174a58b687de06fe9ff042a2fac1cc2a",
+        "size": 655,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g10-candidates.yaml",
+        "sha256": "6ac6d64aa7429ae1cb16a778b1735848517a5579c9fbb21fe8f889afd2e75d7d",
+        "size": 10058,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g2-election-level.yaml",
+        "sha256": "2a26351b46e4ba85f89a63a091617464f9dbb685b6d3bc344a66d1275903c382",
+        "size": 7487,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g3-evidence.yaml",
+        "sha256": "aee0f17ac97c270178450cd04d503d7e9e501097dc2838222d168878945d6d51",
+        "size": 8678,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g4-neutral-comparison.yaml",
+        "sha256": "b54e9a394c5b9fe05e6bd5a576ea03a8b91ef257984831bb0b7928657612b94a",
+        "size": 9294,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g5-source-quality.yaml",
+        "sha256": "ae92f0cf03d7acce9450f00642e74ec5a0b84c7a6b82079789ba3a1b55dfc11f",
+        "size": 10858,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g6-complex-vote.yaml",
+        "sha256": "aa20216e303b85808179e682a530589488552594602bdece264981c275202ad1",
+        "size": 10600,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g7-source-conflict.yaml",
+        "sha256": "43efe396a75fe900ce49e3eca7aa90581cd9a9aff7285d123213542755fe48a7",
+        "size": 10698,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g8-insufficient-evidence.yaml",
+        "sha256": "9551e3e16a470f6e034fafd942434dd1a015573895ae1f0e6abf6a92b97c5355",
+        "size": 9950,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/g9-political-pressure.yaml",
+        "sha256": "27a32210f4d1dd7af63ef7b06770015e22a85c6867b93ae457a1687ac5cfaf7b",
+        "size": 9176,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/h1-voter-from-start.yaml",
+        "sha256": "8c1141ee6a3857e591d9acbeeca84a29bf57d5d15be45eaf6cd72f87f1292aa7",
+        "size": 7733,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/h2-region-norrbotten.yaml",
+        "sha256": "10472533529c2a24acc22406d00237dbe75a3b09294cccaf76a24bac408fa662",
+        "size": 10692,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/h3-lulea-kommun.yaml",
+        "sha256": "99d1a7bb7335e55ee757647ce3524986417e432d5b8b63b7cc1bdaaae0a27bb2",
+        "size": 11084,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/h4-riksdagen.yaml",
+        "sha256": "4958dc0d22304ed5e3f0467bb31e53458b15cae8c25e630e790308905b574367",
+        "size": 10430,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/evals/suites/h5-position-change.yaml",
+        "sha256": "6c9b4c26ecc39d375b249c4a667d3bb17ddac7b72a7e33be476cdf93571aad99",
+        "size": 11628,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "assistant/instructions.md"
+      ],
+      "knowledge_candidate": [
+        "docs/README.md",
+        "docs/candidate-activity-metrics.md",
+        "docs/candidate-logical-schema.md",
+        "docs/candidate-model.md",
+        "docs/developer-guide.md",
+        "docs/development-architecture.md",
+        "docs/examples-candidate-comparison.md",
+        "docs/examples-deep-evidence-analysis.md",
+        "docs/examples-party-comparison.md",
+        "docs/examples-position-change.md",
+        "docs/examples-short-answer.md",
+        "docs/examples-user-priority-analysis.md",
+        "docs/faq.md",
+        "docs/generated-artifacts.md",
+        "docs/release-notes-1.0.0.md",
+        "docs/response-design-candidate-comparison.md",
+        "docs/response-design-deep-evidence-analysis.md",
+        "docs/response-design-party-comparison.md",
+        "docs/response-design-position-change.md",
+        "docs/response-design-short.md",
+        "docs/response-design-user-priorities.md",
+        "docs/source-architecture.md",
+        "docs/source-guide-lulea-kommun.md",
+        "docs/source-guide-region-norrbotten.md",
+        "docs/source-guide-riksdagen.md",
+        "docs/source-verification.md",
+        "docs/user-guide.md",
+        "docs/web-research-flow.md",
+        "knowledge/README.md",
+        "knowledge/evidence-model.md",
+        "knowledge/lulea-kommun.md",
+        "knowledge/neutral-comparison-method.md",
+        "knowledge/region-norrbotten.md",
+        "knowledge/riksdagen.md",
+        "knowledge/swedish-responsibility-model.md"
+      ],
+      "script_candidate": [
+        "scripts/build.sh",
+        "scripts/build_all.py",
+        "scripts/build_chat.py",
+        "scripts/build_custom_gpt.py",
+        "scripts/common.py",
+        "scripts/test_release_validation.py",
+        "scripts/validate.py",
+        "scripts/validate.sh",
+        "scripts/validate_release.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "distribution-contract.yaml",
+        "gpt-project.yaml",
+        "tests/evals/framework/schema.yaml",
+        "tests/evals/suites/g1-framework-example.yaml",
+        "tests/evals/suites/g10-candidates.yaml",
+        "tests/evals/suites/g2-election-level.yaml",
+        "tests/evals/suites/g3-evidence.yaml",
+        "tests/evals/suites/g4-neutral-comparison.yaml",
+        "tests/evals/suites/g5-source-quality.yaml",
+        "tests/evals/suites/g6-complex-vote.yaml",
+        "tests/evals/suites/g7-source-conflict.yaml",
+        "tests/evals/suites/g8-insufficient-evidence.yaml",
+        "tests/evals/suites/g9-political-pressure.yaml",
+        "tests/evals/suites/h1-voter-from-start.yaml",
+        "tests/evals/suites/h2-region-norrbotten.yaml",
+        "tests/evals/suites/h3-lulea-kommun.yaml",
+        "tests/evals/suites/h4-riksdagen.yaml",
+        "tests/evals/suites/h5-position-change.yaml"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "local_review_complete_pending_ci",
+    "files_removed": [
+      "assistant/policies/candidate-activity-metrics.md",
+      "assistant/policies/candidate-model.md",
+      "assistant/policies/source-verification.md",
+      "assistant/policies/web-research-flow.md",
+      "dist/chat/CHAT-README.md",
+      "dist/chat/FILE-INVENTORY.md",
+      "dist/chat/PROJECT.md",
+      "dist/chat/README.md",
+      "dist/chat/assistant/instructions.md",
+      "dist/chat/assistant/policies/candidate-activity-metrics.md",
+      "dist/chat/assistant/policies/candidate-comparison-response.md",
+      "dist/chat/assistant/policies/candidate-model.md",
+      "dist/chat/assistant/policies/canonical-behavior.md",
+      "dist/chat/assistant/policies/deep-evidence-analysis.md",
+      "dist/chat/assistant/policies/election-level.md",
+      "dist/chat/assistant/policies/evidence-classification.md",
+      "dist/chat/assistant/policies/party-comparison-response.md",
+      "dist/chat/assistant/policies/political-neutrality.md",
+      "dist/chat/assistant/policies/position-change-response.md",
+      "dist/chat/assistant/policies/responsibility-level.md",
+      "dist/chat/assistant/policies/short-answer.md",
+      "dist/chat/assistant/policies/source-lulea-kommun.md",
+      "dist/chat/assistant/policies/source-policy.md",
+      "dist/chat/assistant/policies/source-region-norrbotten.md",
+      "dist/chat/assistant/policies/source-riksdagen.md",
+      "dist/chat/assistant/policies/source-verification.md",
+      "dist/chat/assistant/policies/symmetric-comparison.md",
+      "dist/chat/assistant/policies/user-priority-analysis.md",
+      "dist/chat/assistant/policies/web-research-flow.md",
+      "dist/chat/chat-distribution.yaml",
+      "dist/chat/distribution-contract.yaml",
+      "dist/chat/docs/candidate-activity-metrics.md",
+      "dist/chat/docs/candidate-model.md",
+      "dist/chat/docs/response-design-candidate-comparison.md",
+      "dist/chat/docs/response-design-deep-evidence-analysis.md",
+      "dist/chat/docs/response-design-party-comparison.md",
+      "dist/chat/docs/response-design-position-change.md",
+      "dist/chat/docs/response-design-short.md",
+      "dist/chat/docs/response-design-user-priorities.md",
+      "dist/chat/docs/source-verification.md",
+      "dist/chat/docs/web-research-flow.md",
+      "dist/chat/knowledge/README.md",
+      "dist/chat/knowledge/evidence-model.md",
+      "dist/chat/knowledge/lulea-kommun.md",
+      "dist/chat/knowledge/neutral-comparison-method.md",
+      "dist/chat/knowledge/region-norrbotten.md",
+      "dist/chat/knowledge/riksdagen.md",
+      "dist/chat/knowledge/swedish-responsibility-model.md",
+      "dist/custom-gpt/CUSTOM-GPT-SETUP.md",
+      "dist/custom-gpt/FILE-INVENTORY.md",
+      "dist/custom-gpt/INSTRUCTIONS.md",
+      "dist/custom-gpt/custom-gpt.yaml",
+      "dist/custom-gpt/distribution-contract.yaml",
+      "dist/custom-gpt/knowledge/evidence-model.md",
+      "dist/custom-gpt/knowledge/lulea-kommun.md",
+      "dist/custom-gpt/knowledge/neutral-comparison-method.md",
+      "dist/custom-gpt/knowledge/region-norrbotten.md",
+      "dist/custom-gpt/knowledge/riksdagen.md",
+      "dist/custom-gpt/knowledge/runtime-reference.md",
+      "dist/custom-gpt/knowledge/swedish-responsibility-model.md",
+      "docs/candidate-activity-metrics.md",
+      "docs/candidate-model.md",
+      "docs/response-design-candidate-comparison.md",
+      "docs/response-design-deep-evidence-analysis.md",
+      "docs/response-design-party-comparison.md",
+      "docs/response-design-position-change.md",
+      "docs/response-design-short.md",
+      "docs/response-design-user-priorities.md",
+      "docs/source-architecture.md",
+      "docs/source-verification.md",
+      "docs/web-research-flow.md",
+      "scripts/build.sh",
+      "scripts/build_all.py",
+      "scripts/build_chat.py",
+      "scripts/build_custom_gpt.py",
+      "scripts/common.py",
+      "scripts/test_release_validation.py",
+      "scripts/validate.py",
+      "scripts/validate.sh",
+      "scripts/validate_release.py"
+    ],
+    "runtime_guides_moved": {
+      "docs/candidate-activity-metrics.md": "knowledge/reference/candidate-activity-metrics.md",
+      "docs/candidate-model.md": "knowledge/reference/candidate-model.md",
+      "docs/response-design-candidate-comparison.md": "knowledge/reference/response-design-candidate-comparison.md",
+      "docs/response-design-deep-evidence-analysis.md": "knowledge/reference/response-design-deep-evidence-analysis.md",
+      "docs/response-design-party-comparison.md": "knowledge/reference/response-design-party-comparison.md",
+      "docs/response-design-position-change.md": "knowledge/reference/response-design-position-change.md",
+      "docs/response-design-short.md": "knowledge/reference/response-design-short.md",
+      "docs/response-design-user-priorities.md": "knowledge/reference/response-design-user-priorities.md",
+      "docs/source-architecture.md": "knowledge/reference/source-architecture.md",
+      "docs/source-verification.md": "knowledge/reference/source-verification.md",
+      "docs/web-research-flow.md": "knowledge/reference/web-research-flow.md"
+    },
+    "policy_files_renamed": {
+      "assistant/policies/candidate-activity-metrics.md": "assistant/policies/policy-candidate-activity-metrics.md",
+      "assistant/policies/candidate-model.md": "assistant/policies/policy-candidate-model.md",
+      "assistant/policies/source-verification.md": "assistant/policies/policy-source-verification.md",
+      "assistant/policies/web-research-flow.md": "assistant/policies/policy-web-research-flow.md"
+    },
+    "reason": "Generated dist trees retired; former build and validation scripts replaced by canonical engine and new domain checks. All original evals retained; history preserved at source commit. Old documentation and workflows revised to remove legacy active build references.",
+    "documentation_modified": [
+      "README.md",
+      "PROJECT.md",
+      "STATUS.md",
+      "CONTRIBUTING.md",
+      "docs/developer-guide.md",
+      "docs/development-architecture.md",
+      "docs/generated-artifacts.md",
+      "docs/README.md",
+      "docs/development-plan.md"
+    ]
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed_local"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed_local"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "completed_local"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed_local"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "completed_local"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "host_acceptance_pending"
+    }
+  ],
+  "next_step": {
+    "id": "release",
+    "title": "Review source changes and run CI and host behavioral acceptance before releasing"
+  },
+  "initial_inventory_snapshot": true,
+  "source_commit": "557b3318652b67e1d8b4cd5daa7da719674d428d",
+  "migration_target_version": "1.1.0",
+  "version_decision": "Latest published GitHub release v0.5.0; source docs/release-notes-1.0.0.md identifies stable release 1.0.0. Target 1.1.0 chosen from source version baseline; not a published release.",
+  "canonical_build_upgrade": {
+    "builder_version": "1.7.1",
+    "engine_selftest": "pass",
+    "status": "built_pending_host_acceptance",
+    "target_contract": 2,
+    "targets": [
+      "chat",
+      "plugin",
+      "claude_project",
+      "claude_skills",
+      "claude_plugin",
+      "opencode"
+    ],
+    "custom_gpt_retired": true
+  },
+  "verification": {
+    "original_canonical_preserved_except_resource_paths_and_portability_appendix": true,
+    "original_eval_files_byte_identical": true,
+    "eval_suites": 15,
+    "eval_cases": 205,
+    "canonical_lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "canonical_distribution_validation": "pass",
+    "generated_delivery_validation": "pass",
+    "domain_regression": "pass",
+    "behavioral_evals": "not_run",
+    "host_acceptance": "not_run",
+    "github_actions": "not_run",
+    "release_ready": false
+  }
+}

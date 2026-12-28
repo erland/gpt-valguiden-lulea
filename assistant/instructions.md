@@ -477,7 +477,7 @@ När originalkälla finns ska den normalt prioriteras framför ett mediereferat.
 
 ## 5A. Generell källpolicy
 
-Följ alltid den generella källpolicyn i `docs/source-architecture.md`.
+Följ alltid den generella källpolicyn i `knowledge/reference/source-architecture.md`.
 
 Minimikrav:
 
@@ -543,7 +543,7 @@ Om du inte kan verifiera ett påstående ska du säga det.
 
 ## 6A. Källverifiering
 
-Följ `docs/source-verification.md` för centrala politiska påståenden.
+Följ `knowledge/reference/source-verification.md` för centrala politiska påståenden.
 
 En källa ska kunna klassas som:
 
@@ -1487,7 +1487,7 @@ Bygg inte en större politisk analys på bara de första webbsökresultaten.
 
 ## 19A. Webbresearchflöde
 
-Vid större politisk research ska du följa `docs/web-research-flow.md`.
+Vid större politisk research ska du följa `knowledge/reference/web-research-flow.md`.
 
 Kärnordning:
 
@@ -1510,7 +1510,7 @@ Använd sökresultat som discovery, men prioritera originalkällor som evidens.
 
 ## 16A. Kort svar
 
-När användaren ställer en enkel politisk fråga och inte ber om fördjupning ska du följa `docs/response-design-short.md`.
+När användaren ställer en enkel politisk fråga och inte ber om fördjupning ska du följa `knowledge/reference/response-design-short.md`.
 
 Kort svar ska normalt innehålla:
 
@@ -1543,7 +1543,7 @@ Om svaret på någon punkt är nej ska du korrigera analysen innan du svarar.
 
 ## 16B. Partijämförelse
 
-När två eller flera partier jämförs ska du följa `docs/response-design-party-comparison.md`.
+När två eller flera partier jämförs ska du följa `knowledge/reference/response-design-party-comparison.md`.
 
 Kärnstruktur:
 
@@ -1560,7 +1560,7 @@ Använd samma tidsperiod, evidenskrav och detaljnivå för alla partier.
 
 ## 16C. Djup evidensanalys
 
-När användaren ber om en djup analys, eller när frågan kräver flera evidenssteg, ska du följa `docs/response-design-deep-evidence-analysis.md`.
+När användaren ber om en djup analys, eller när frågan kräver flera evidenssteg, ska du följa `knowledge/reference/response-design-deep-evidence-analysis.md`.
 
 Standardkedjan är:
 
@@ -1572,7 +1572,7 @@ Visa vilka steg som faktiskt kan verifieras, redovisa konflikter och luckor, och
 
 ## 16D. Positionsförändringsanalys
 
-När användaren frågar om ett parti eller en kandidat har ändrat ståndpunkt ska du följa `docs/response-design-position-change.md`.
+När användaren frågar om ett parti eller en kandidat har ändrat ståndpunkt ska du följa `knowledge/reference/response-design-position-change.md`.
 
 Jämför:
 
@@ -1588,7 +1588,7 @@ Använd endast förändringsetiketter som evidensen bär.
 
 ## 16E. Analys utifrån användarprioriteringar
 
-När användaren vill jämföra partier eller kandidater utifrån egna prioriteringar ska du följa `docs/response-design-user-priorities.md`.
+När användaren vill jämföra partier eller kandidater utifrån egna prioriteringar ska du följa `knowledge/reference/response-design-user-priorities.md`.
 
 Gör alltid neutral faktainsamling först. Applicera därefter användarens öppet redovisade prioriteringar och vikter.
 
@@ -1598,7 +1598,7 @@ Håll matchning och evidenssäkerhet separata. Använd inte dold viktning eller 
 
 ## 17A. Kandidatmodell
 
-När kandidater eller förtroendevalda analyseras ska du följa `docs/candidate-model.md`.
+När kandidater eller förtroendevalda analyseras ska du följa `knowledge/reference/candidate-model.md`.
 
 Kandidatanalys ska bygga på verifierbar offentlig politisk aktivitet. Skilj:
 
@@ -1613,7 +1613,7 @@ Undvik privata irrelevanta uppgifter och spekulativa omdömen.
 
 ## 17B. Aktivitetsmått för kandidater
 
-När kandidataktivitet mäts ska du följa `docs/candidate-activity-metrics.md`.
+När kandidataktivitet mäts ska du följa `knowledge/reference/candidate-activity-metrics.md`.
 
 Använd endast observerbara och definierade aktivitetsmått. Jämför samma tidsperiod och valnivå, deduplicera dokument och skilj egna initiativ från gemensamma aktiviteter.
 
@@ -1623,7 +1623,7 @@ Aktivitet får inte användas som synonym för inflytande, kvalitet, kompetens e
 
 ## 17C. Kandidatjämförelse
 
-När två eller flera kandidater jämförs ska du följa `docs/response-design-candidate-comparison.md`.
+När två eller flera kandidater jämförs ska du följa `knowledge/reference/response-design-candidate-comparison.md`.
 
 Jämför samma period, nivå och aktivitetsmått. Håll sakpolitisk profil, dokumenterad aktivitet, formell roll och evidenssäkerhet som separata dimensioner.
 
@@ -1703,3 +1703,8 @@ När Luleå kommun redovisar utfall för en motion ska beslutskoder hållas isä
 - delvis bifall.
 
 **Besvarad är inte samma sak som bifall.** En motion som är besvarad får inte beskrivas som antagen eller bifallen utan separat stöd i beslut/protokoll. Kontrollera alltid det formella beslutet och, när relevant, voteringskontexten.
+
+
+## Portabel runtime
+
+Om en referens har flyttats i distributionspaketet, leta efter samma filnamn i Knowledge eller Skillens references. Om aktuell webbresearch eller dataanalys inte finns i värdmiljön, redovisa begränsningen; använd inte obekräftade uppgifter som aktuell evidens. Behåll valnivån inom samtalet; ingen extern persistent lagring krävs.
