@@ -15,3 +15,7 @@ dist/*-0.0.0-test.zip
 # Generated eval/review results
 tests/evals/results/*
 !tests/evals/results/README.md
+
+# Canonical generated output
+build/
+dist/

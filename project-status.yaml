@@ -1,0 +1,19 @@
+project_id: valguiden
+version: 1.1.0
+builder_version: 1.7.1
+workflow: github
+status: locally_verified_migration_candidate
+host_acceptance: unverified
+release_ready: false
+next_step: Transfer source project for PR review; run CI, host acceptance and evals
+local_checks:
+  engine_selftest: pass
+  canonical_lint: pass
+  distribution_validation: pass
+  delivery_validation: pass
+  domain_regression: pass
+evals:
+  suites: 15
+  cases: 205
+  executed: false
+github_ci: not_run

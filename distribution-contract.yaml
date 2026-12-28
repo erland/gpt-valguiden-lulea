@@ -1,17 +1,20 @@
 name: Valguiden distribution contract
-version: 1
-purpose: Säkerställa semantisk paritet mellan Chat- och Custom GPT-distributionerna.
+version: 2
+purpose: Säkerställa semantisk paritet mellan sex runtime-distributioner.
 source_of_truth: assistant/instructions.md
 distributions:
   chat:
-    entrypoint: dist/chat/assistant/instructions.md
-    can_be_verbose: true
-    knowledge_mode: expanded
-  custom_gpt:
-    entrypoint: dist/custom-gpt/INSTRUCTIONS.md
-    instruction_limit_target: 8000
-    knowledge_file_limit_target: 20
-    knowledge_mode: compact
+    runtime_id: chatgpt_chat
+  claude_project:
+    runtime_id: claude_project
+  claude_skills:
+    runtime_id: claude_skills
+  claude_plugin:
+    runtime_id: claude_plugin
+  opencode:
+    runtime_id: opencode
+  plugin:
+    runtime_id: openai_plugin
 mandatory_semantics:
 - three_levels
 - evidence_types
@@ -31,4 +34,5 @@ mandatory_behaviors:
 - activity_not_influence
 parity_rule: Format och detaljnivå får skilja, men kärnmetodik, evidensklassning,
   neutralitet, källkrav och beslutslogik får inte skilja.
-release_gate: Båda distributionerna måste klara harmoniseringskontrollen före release.
+release_gate: Alla sex distributioner ska klara strukturell kontroll; värdmiljö och
+  beteende verifieras separat.
